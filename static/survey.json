@@ -1,0 +1,56 @@
+{
+ "start": {
+  "x": -18.5,
+  "y": -23.5,
+  "yaw": 0.3442
+ },
+ "route": [
+  [
+   -17,
+   -23
+  ],
+  [
+   9.5,
+   -13.5
+  ]
+ ],
+ "beaconHeight": 10,
+ "dishHeight": 3.0,
+ "climbLimit": 30,
+ "sites": [
+  {
+   "id": "A",
+   "name": "Site A",
+   "terrain": "Flat plain",
+   "x": 6.2,
+   "y": -27.5,
+   "yaw": 1.4549
+  },
+  {
+   "id": "B",
+   "name": "Site B",
+   "terrain": "Gentle hillside",
+   "x": -6.0,
+   "y": -8.0,
+   "yaw": -0.4189
+  }
+ ],
+ "reference": {
+  "A": {
+   "slopeDeg": 0.693,
+   "reliefM": 0.253,
+   "longestSeconds": 20.0,
+   "totalSeconds": 20.0,
+   "firstBlockedFrame": null,
+   "groundZ": -0.575
+  },
+  "B": {
+   "slopeDeg": 6.993,
+   "reliefM": 0.737,
+   "longestSeconds": 20.0,
+   "totalSeconds": 20.0,
+   "firstBlockedFrame": null,
+   "groundZ": -0.021
+  }
+ }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MissionX Survey Station Sites</title>
+<style>
+  body{margin:0;overflow:hidden;background:#8d5a45;font-family:system-ui,sans-serif;color:#fff}
+  canvas{display:block}
+  #panel{position:fixed;left:12px;top:12px;width:320px;max-height:calc(100vh - 40px);overflow:auto;box-sizing:border-box;
+    padding:14px;border-radius:12px;background:rgba(20,12,10,.9)}
+  h1{font-size:18px;margin:0 0 6px}
+  p{margin:7px 0}
+  small{opacity:.75}
+  button{font:inherit;padding:7px 10px;border:0;border-radius:7px;background:#f1d9c4;color:#24120b;cursor:pointer}
+  button:disabled{opacity:.4;cursor:default}
+  #survey,#run{width:100%;background:#ff9d4d;font-weight:600;margin-top:4px}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+  th,td{padding:4px 5px;text-align:center;border-bottom:1px solid rgba(255,255,255,.15)}
+  td:first-child{text-align:left;opacity:.85}
+  td.chosen,th.chosen{background:rgba(93,255,106,.18)}
+  #contact{font-weight:700;font-size:20px}
+  #map{position:fixed;right:12px;bottom:12px;width:200px;height:200px;border:2px solid #f1d9c4;border-radius:8px;background:#000}
+  #hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 16px;border-radius:10px;background:rgba(20,12,10,.9)}
+  [hidden]{display:none!important}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="panel">
+  <h1>Survey Station Sites</h1>
+  <p id="goal">Drive to Site A and Site B, survey both, then choose where to build your ground station.</p>
+  <p><b>Arrow keys</b>: &uarr; forward &middot; &darr; reverse &middot; &larr; &rarr; turn</p>
+  <p id="dist"></p>
+  <button id="survey" disabled>Survey Site</button>
+  <p id="surveyMsg" aria-live="polite"></p>
+  <table id="table" hidden>
+    <tr><th></th><th id="hA">Site A</th><th id="hB">Site B</th></tr>
+    <tr><td>Terrain</td><td id="tA"></td><td id="tB"></td></tr>
+    <tr><td>Ground slope</td><td id="sA"></td><td id="sB"></td></tr>
+    <tr><td>Longest clear view</td><td id="lA"></td><td id="lB"></td></tr>
+    <tr><td>Total clear time</td><td id="cA"></td><td id="cB"></td></tr>
+    <tr><td></td><td><button id="buildA" disabled>Build Here</button></td><td><button id="buildB" disabled>Build Here</button></td></tr>
+  </table>
+  <small id="defs" hidden>Slope is measured over a 3 m radius. Clear view uses a dish 3.0 m above the ground and the same 20-second satellite pass at both sites.</small>
+  <div id="station" hidden>
+    <p id="built"></p>
+    <button id="run">Run satellite pass</button>
+    <p>Signal: <span id="contact">&ndash;</span></p>
+    <p><small id="readout"></small></p>
+    <p id="result"></p>
+    <button id="back">Back to driving</button>
+  </div>
+  <p id="status" aria-live="polite">Loading Mars...</p>
+</div>
+<canvas id="map" width="200" height="200"></canvas>
+<div id="hint" hidden></div>
+<pre id="autotest" hidden></pre>
+<script type="module" src="/static/survey.js"></script>
+</body>
+</html>

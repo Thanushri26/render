@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MissionX Ground Station Builder</title>
+<style>
+  body{margin:0;overflow:hidden;background:#8d5a45;font-family:system-ui,sans-serif;color:#fff}
+  canvas{display:block}
+  #panel{position:fixed;left:12px;top:12px;width:270px;max-height:calc(100vh - 56px);overflow:auto;
+    padding:14px;border-radius:12px;background:rgba(20,12,10,.88)}
+  h1{font-size:18px;margin:0 0 8px}
+  label{display:block;margin:8px 0}
+  select,button{font:inherit;width:100%;margin-top:4px;padding:7px;border:0;border-radius:7px;background:#f1d9c4;color:#24120b}
+  button{cursor:pointer}
+  button:disabled,select:disabled{opacity:.4;cursor:default}
+  #run{background:#ff9d4d;font-weight:600}
+  progress{width:100%}
+  #contact{font-weight:700}
+  #photo{width:100%;border-radius:8px;margin-top:6px}
+  [hidden]{display:none!important}
+  p{margin:7px 0}
+  small{opacity:.75}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="panel">
+  <h1>Build your ground station</h1>
+  <label>Site<select id="site" disabled><option value="rim">Rim-side station</option><option value="crater">Crater floor</option></select></label>
+  <label>Solar panels<select id="panels" disabled><option value="1">1 panel</option><option value="2" selected>2 panels</option></select></label>
+  <p>Battery: <b id="battery">0.0</b> units (6 needed)</p>
+  <button id="charge" disabled>Charge one round</button>
+  <button id="run" disabled>Run satellite pass</button>
+  <button id="empty" disabled>Empty battery</button>
+  <p id="status" aria-live="polite">Loading Mars...</p>
+  <p>Upload: <span id="percent">0</span>%<progress id="bar" max="1" value="0"></progress></p>
+  <p><span id="contact"></span></p>
+  <small id="check"></small>
+  <div id="received" hidden><p><b>Photo received</b></p><img id="photo" src="/static/rover_photo.png" alt="Rock samples seen by the rover"></div>
+  <p><a href="/survey" style="color:#ffd9a8">Survey Station Sites mission</a></p>
+  <p><small>Drag to look around. Scroll to zoom.</small></p>
+</div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
